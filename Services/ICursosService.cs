@@ -13,19 +13,20 @@ using System.Threading.Tasks;
 #nullable enable
 namespace QRCerts.Api.Services
 {
-  public interface ICursosService
-  {
-    Task<List<Curso>> GetAllAsync(CancellationToken cancellationToken = default (CancellationToken));
+    public interface ICursosService
+    {
+        Task<List<Curso>> GetAllAsync(CancellationToken cancellationToken = default(CancellationToken));
+        Task<List<Curso>> GetByOtecAsync(Guid id, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<Curso?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default (CancellationToken));
+        Task<Curso?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<Curso> CreateAsync(CreateCursoRequest request, CancellationToken cancellationToken = default (CancellationToken));
+        Task<Curso> CreateAsync(CreateCursoRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<Curso> UpdateAsync(
-      Guid id,
-      UpdateCursoRequest request,
-      CancellationToken cancellationToken = default (CancellationToken));
+        Task<Curso> UpdateAsync(
+          Guid id,
+          UpdateCursoRequest request,
+          CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default (CancellationToken));
-  }
+        Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default(CancellationToken));
+    }
 }

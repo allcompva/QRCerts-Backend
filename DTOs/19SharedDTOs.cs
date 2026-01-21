@@ -7,18 +7,12 @@
 #nullable enable
 namespace QRCerts.Api.DTOs
 {
-  public class UpdateAlumnoRegistroRequest
-  {
-    public string NombreApellido { get; set; } = string.Empty;
+    public class UpdateAlumnoRegistroRequest
+    {
+        public string Id { get; set; } = string.Empty;
+        public string NombreApellido { get; set; } = string.Empty;
 
-    public string RUT { get; set; } = string.Empty;
+        public string RUT { get; set; } = string.Empty;
 
-    public string Calificacion { get; set; } = string.Empty;
-
-    public string Observaciones { get; set; } = string.Empty;
-
-    public string certificado_otorgado { get; set; } = string.Empty;
-
-    public string motivo_entrega { get; set; } = string.Empty;
-  }
+    }
 }

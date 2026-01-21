@@ -9,8 +9,8 @@ using System.Collections.Generic;
 #nullable enable
 namespace QRCerts.Api.DTOs
 {
-  public class BulkImportRequest
-  {
-    public List<BulkImportAlumnoRequest> Alumnos { get; set; } = new List<BulkImportAlumnoRequest>();
-  }
+    public class BulkImportRequest
+    {
+        public List<BulkImportAlumnoRequest> Alumnos { get; set; } = new List<BulkImportAlumnoRequest>();
+    }
 }

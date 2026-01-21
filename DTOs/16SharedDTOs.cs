@@ -9,26 +9,26 @@ using System;
 #nullable enable
 namespace QRCerts.Api.DTOs
 {
-  public class AlumnoWithRegistroDto
-  {
-    public string Id { get; set; } = string.Empty;
+    public class AlumnoWithRegistroDto
+    {
+        public string Id { get; set; } = string.Empty;
 
-    public string NombreApellido { get; set; } = string.Empty;
+        public string NombreApellido { get; set; } = string.Empty;
 
-    public string RUT { get; set; } = string.Empty;
+        public string RUT { get; set; } = string.Empty;
 
-    public DateTime CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
 
-    public string Calificacion { get; set; } = string.Empty;
+        public string Calificacion { get; set; } = string.Empty;
 
-    public string Observaciones { get; set; } = string.Empty;
+        public string Observaciones { get; set; } = string.Empty;
 
-    public OtecSummaryDto? Otec { get; set; }
+        public OtecSummaryDto? Otec { get; set; }
 
-    public string certificado_otorgado { get; set; } = string.Empty;
+        public string certificado_otorgado { get; set; } = string.Empty;
 
-    public string motivo_entrega { get; set; } = string.Empty;
+        public string motivo_entrega { get; set; } = string.Empty;
 
-    public bool certificado { get; set; }
-  }
+        public bool certificado { get; set; }
+    }
 }

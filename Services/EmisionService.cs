@@ -43,11 +43,6 @@ namespace QRCerts.Api.Services
           emissionResult.Message = "Curso no encontrado.";
           return emissionResult;
         }
-        if (string.IsNullOrWhiteSpace(byId.BaseUrlPublica))
-        {
-          emissionResult.Message = "Define la URL pública del curso.";
-          return emissionResult;
-        }
         emissionResult.Message = "Función de emisión temporalmente deshabilitada - requiere actualización a REGISTRO_ALUMNOS";
         return emissionResult;
       }));

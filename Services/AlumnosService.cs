@@ -19,13 +19,21 @@ namespace QRCerts.Api.Services
 {
   public class AlumnosService : IAlumnosService
   {
-    private static readonly string[] Headers = new string[5]
+        public async Task<bool> VerificaDuplicado(string rut, string idCurso)
+        {
+            try
+            {
+                return DAL.AlumnosDAL.VerificaDuplicado(rut, idCurso);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+    private static readonly string[] Headers = new string[2]
     {
-      "Nombre y Apellido",
-      "RUT",
-      "Curso",
-      "Texto 1",
-      "Texto 2"
+      "Nombre",
+      "RUT"
     };
 
     public async Task<List<Alumno>> GetByOtecIdAsync(
@@ -58,7 +66,7 @@ namespace QRCerts.Api.Services
         {
           OtecId = guid,
           NombreApellido = request.NombreApellido,
-          RUT = request.RUT
+          RUT = request.rut,
         };
         async.Id = AlumnosDAL.Insert(async);
         return async;
@@ -143,19 +151,13 @@ namespace QRCerts.Api.Services
         {
           string str1 = worksheet.Cells[Row, 1].Text?.Trim();
           string str2 = worksheet.Cells[Row, 2].Text?.Trim();
-          string str3 = worksheet.Cells[Row, 3].Text?.Trim();
-          string str4 = worksheet.Cells[Row, 4].Text?.Trim();
-          string str5 = worksheet.Cells[Row, 5].Text?.Trim();
-          if (!string.IsNullOrWhiteSpace(str1) || !string.IsNullOrWhiteSpace(str2) || !string.IsNullOrWhiteSpace(str3) || !string.IsNullOrWhiteSpace(str4) || !string.IsNullOrWhiteSpace(str5))
+          if (!string.IsNullOrWhiteSpace(str1) || !string.IsNullOrWhiteSpace(str2))
           {
             previewResult.Preview.Add(new PreviewRow()
             {
               Fila = Row,
               Nombre = str1,
-              RUT = str2,
-              Curso = str3,
-              Texto1 = str4,
-              Texto2 = str5
+              RUT = str2
             });
             ++Row;
             ++num;
@@ -184,57 +186,73 @@ namespace QRCerts.Api.Services
           importResult1.Message = "Curso no encontrado.";
           return importResult1;
         }
-        ExcelPackage.LicenseContext = new LicenseContext?(LicenseContext.NonCommercial);
-        using (ExcelPackage excelPackage = new ExcelPackage(fileStream))
-        {
-          ExcelWorksheet worksheet = excelPackage.Workbook.Worksheets[0];
-          for (int index = 0; index < AlumnosService.Headers.Length; ++index)
+          // Quitar ESTA línea vieja (obsoleta):
+          // ExcelPackage.LicenseContext = new LicenseContext?(LicenseContext.NonCommercial);
+
+          using (var excelPackage = new ExcelPackage(fileStream))
           {
-            if (!string.Equals(worksheet.Cells[1, index + 1].Text?.Trim(), AlumnosService.Headers[index], StringComparison.OrdinalIgnoreCase))
-            {
-              importResult1.Message = "Encabezados inválidos. Se esperaba: " + string.Join(" | ", AlumnosService.Headers);
+              var worksheet = excelPackage.Workbook.Worksheets[0];
+
+              // Validación de encabezados
+              for (int i = 0; i < AlumnosService.Headers.Length; i++)
+              {
+                  var cell = worksheet.Cells[1, i + 1].GetValue<string>()?.Trim();
+                  if (!string.Equals(cell, AlumnosService.Headers[i], StringComparison.OrdinalIgnoreCase))
+                  {
+                      importResult1.Message = "Encabezados inválidos. Se esperaba: " +
+                                              string.Join(" | ", AlumnosService.Headers);
+                      return importResult1;
+                  }
+              }
+
+              int inserted = 0;
+              int omitted = 0;
+              int row = 2;
+
+              while (true)
+              {
+                  var nombre = worksheet.Cells[row, 1].GetValue<string>()?.Trim();
+                  var rut = worksheet.Cells[row, 2].GetValue<string>()?.Trim();
+
+                  // Fin de datos
+                  if (string.IsNullOrWhiteSpace(nombre) && string.IsNullOrWhiteSpace(rut))
+                      break;
+
+                  // Si no hay RUT, omitir fila
+                  if (string.IsNullOrWhiteSpace(rut))
+                  {
+                      omitted++;
+                      row++;
+                      continue;
+                  }
+
+                  var otecId = byId.OtecId;
+
+                  if (!AlumnosDAL.VerificaDuplicado(rut, cursoId.ToString()))
+                  {
+                      AlumnosDAL.Insert(new Alumno
+                      {
+                          OtecId = otecId,
+                          NombreApellido = nombre ?? string.Empty,
+                          RUT = rut
+                      });
+                      inserted++;
+                  }
+                  else
+                  {
+                      omitted++;
+                  }
+
+                  row++;
+              }
+
+              importResult1.Ok = true;
+              importResult1.Inserted = inserted;
+              importResult1.Omitted = omitted;
+              importResult1.Message = $"Proceso completado. Insertados: {inserted}, Omitidos: {omitted}";
               return importResult1;
-            }
           }
-          int num1 = 0;
-          int num2 = 0;
-          int Row = 2;
-          while (true)
-          {
-            string str1 = worksheet.Cells[Row, 1].Text?.Trim();
-            string str2 = worksheet.Cells[Row, 2].Text?.Trim();
-            string str3 = worksheet.Cells[Row, 3].Text?.Trim();
-            string str4 = worksheet.Cells[Row, 4].Text?.Trim();
-            string str5 = worksheet.Cells[Row, 5].Text?.Trim();
-            if (!string.IsNullOrWhiteSpace(str1) || !string.IsNullOrWhiteSpace(str2) || !string.IsNullOrWhiteSpace(str3) || !string.IsNullOrWhiteSpace(str4) || !string.IsNullOrWhiteSpace(str5))
-            {
-              Guid otecId = byId.OtecId;
-              if (AlumnosDAL.GetByOtecAndRut(otecId, str2 ?? "") == null)
-                AlumnosDAL.Insert(new Alumno()
-                {
-                  OtecId = otecId,
-                  NombreApellido = str1 ?? "",
-                  RUT = str2 ?? ""
-                });
-              ++num1;
-              ++Row;
-            }
-            else
-              break;
-          }
-          importResult1.Ok = true;
-          importResult1.Inserted = num1;
-          importResult1.Omitted = num2;
-          ImportResult importResult2 = importResult1;
-          DefaultInterpolatedStringHandler interpolatedStringHandler = new DefaultInterpolatedStringHandler(44, 2);
-          interpolatedStringHandler.AppendLiteral("Proceso completado. Insertados: ");
-          interpolatedStringHandler.AppendFormatted<int>(num1);
-          interpolatedStringHandler.AppendLiteral(", Omitidos: ");
-          interpolatedStringHandler.AppendFormatted<int>(num2);
-          string stringAndClear = interpolatedStringHandler.ToStringAndClear();
-          importResult2.Message = stringAndClear;
-          return importResult1;
-        }
+
       }));
     }
 

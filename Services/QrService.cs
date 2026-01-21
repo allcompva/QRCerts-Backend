@@ -16,5 +16,13 @@ namespace QRCerts.Api.Services
     {
       return Convert.ToBase64String(new PngByteQRCode(new QRCodeGenerator().CreateQrCode(payload, QRCodeGenerator.ECCLevel.M)).GetGraphic(pixelsPerModule));
     }
+
+    public byte[] GenerateQrPng(string payload, int pixelsPerModule = 8)
+    {
+      var qrGenerator = new QRCodeGenerator();
+      var qrCodeData = qrGenerator.CreateQrCode(payload, QRCodeGenerator.ECCLevel.M);
+      var qrCode = new PngByteQRCode(qrCodeData);
+      return qrCode.GetGraphic(pixelsPerModule);
+    }
   }
 }

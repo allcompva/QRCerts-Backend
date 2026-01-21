@@ -7,18 +7,29 @@
 #nullable enable
 namespace QRCerts.Api.Services
 {
-  public class CreateCursoRequest
-  {
-    public string NombreReferencia { get; set; } = string.Empty;
+    public class CreateCursoRequest
+    {
+        public string NombreReferencia { get; set; } = string.Empty;
 
-    public string BaseUrlPublica { get; set; } = string.Empty;
+        public string BaseUrlPublica { get; set; } = string.Empty;
 
-    public int QrDestino { get; set; } = 1;
+        public int QrDestino { get; set; } = 1;
 
-    public string FondoPath { get; set; } = string.Empty;
+        public string FondoPath { get; set; } = string.Empty;
 
-    public int Estado { get; set; } = 1;
+        public int Estado { get; set; } = 1;
 
-    public string? OtecId { get; set; }
-  }
+        public string? OtecId { get; set; }
+        public string footer_1 { get; set; } = string.Empty;
+        public string footer_2 { get; set; } = string.Empty;
+        public string nombre_visualizar_certificado { get; set; } = string.Empty;
+        public string certificate_type { get; set; } = string.Empty;
+        public string contenidoHtml { get; set; } = string.Empty;
+        public string footerHtml { get; set; } = string.Empty;
+        public string LayoutJson { get; set; } = string.Empty;
+        public string vencimiento { get; set; } = string.Empty;
+        public string PlantillaId { get; set; } = string.Empty;
+
+
+    }
 }

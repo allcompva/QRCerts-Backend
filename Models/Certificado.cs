@@ -30,5 +30,7 @@ namespace QRCerts.Api.Models
     public byte Estado { get; set; } = 1;
 
     public string url_landing { get; set; } = string.Empty;
+
+
   }
 }

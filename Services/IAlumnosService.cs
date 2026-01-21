@@ -14,35 +14,36 @@ using System.Threading.Tasks;
 #nullable enable
 namespace QRCerts.Api.Services
 {
-  public interface IAlumnosService
-  {
-    Task<Alumno?> GetByIdCertAsync(Guid idAlumno, Guid idCurso);
+    public interface IAlumnosService
+    {
+        Task<bool> VerificaDuplicado(string rut, string idCurso);
+        Task<Alumno?> GetByIdCertAsync(Guid idAlumno, Guid idCurso);
 
-    Task<List<Alumno>> GetByOtecIdAsync(Guid otecId, CancellationToken cancellationToken = default (CancellationToken));
+        Task<List<Alumno>> GetByOtecIdAsync(Guid otecId, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<List<Alumno>> GetByCursoIdAsync(Guid cursoId, CancellationToken cancellationToken = default (CancellationToken));
+        Task<List<Alumno>> GetByCursoIdAsync(Guid cursoId, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<Alumno?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default (CancellationToken));
+        Task<Alumno?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<Alumno> CreateAsync(QRCerts.Api.DTOs.CreateAlumnoRequest request, CancellationToken cancellationToken = default (CancellationToken));
+        Task<Alumno> CreateAsync(QRCerts.Api.DTOs.CreateAlumnoRequest request, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<Alumno> UpdateAsync(
-      Guid id,
-      UpdateAlumnoRequest request,
-      CancellationToken cancellationToken = default (CancellationToken));
+        Task<Alumno> UpdateAsync(
+          Guid id,
+          UpdateAlumnoRequest request,
+          CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default (CancellationToken));
+        Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<byte[]> GenerateTemplateAsync();
+        Task<byte[]> GenerateTemplateAsync();
 
-    Task<PreviewResult> PreviewImportAsync(
-      Guid cursoId,
-      Stream fileStream,
-      CancellationToken cancellationToken = default (CancellationToken));
+        Task<PreviewResult> PreviewImportAsync(
+          Guid cursoId,
+          Stream fileStream,
+          CancellationToken cancellationToken = default(CancellationToken));
 
-    Task<ImportResult> CommitImportAsync(
-      Guid cursoId,
-      Stream fileStream,
-      CancellationToken cancellationToken = default (CancellationToken));
-  }
+        Task<ImportResult> CommitImportAsync(
+          Guid cursoId,
+          Stream fileStream,
+          CancellationToken cancellationToken = default(CancellationToken));
+    }
 }

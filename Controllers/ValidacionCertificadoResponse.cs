@@ -7,16 +7,17 @@
 #nullable enable
 namespace QRCerts.Api.Controllers
 {
-  public class ValidacionCertificadoResponse
-  {
-    public bool EsValido { get; set; }
+    public class ValidacionCertificadoResponse
+    {
+        public bool EsValido { get; set; }
 
-    public AlumnoValidacionDto? Alumno { get; set; }
+        public AlumnoValidacionDto? Alumno { get; set; }
 
-    public CursoValidacionDto? Curso { get; set; }
+        public CursoValidacionDto? Curso { get; set; }
 
-    public string? Mensaje { get; set; }
+        public string? Mensaje { get; set; }
 
-    public string? PdfFilename { get; set; }
-  }
+        public string? PdfFilename { get; set; }
+        public string vencimiento { get; set; }
+    }
 }

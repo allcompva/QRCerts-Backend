@@ -10,5 +10,6 @@ namespace QRCerts.Api.Services
   public interface IQrService
   {
     string GeneratePngBase64(string payload, int pixelsPerModule = 8);
+    byte[] GenerateQrPng(string payload, int pixelsPerModule = 8);
   }
 }

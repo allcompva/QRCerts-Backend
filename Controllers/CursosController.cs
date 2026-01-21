@@ -1,15 +1,8 @@
-﻿// Decompiled with JetBrains decompiler
-// Type: QRCerts.Api.Controllers.CursosController
-// Assembly: QRCerts.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
-// MVID: 727CB6D4-E29D-47B1-9E4A-93BB4836AB5B
-// Assembly location: C:\Users\allco\Downloads\QRCerts_full\src\QRCerts.Api\bin\Release\net8.0\publish\QRCerts.Api.dll
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using QRCerts.Api.Models;
 using QRCerts.Api.Services;
 using System;
-using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -28,9 +21,11 @@ namespace QRCerts.Api.Controllers
     [HttpGet]
     public async Task<IActionResult> GetAll(CancellationToken ct)
     {
-      CursosController cursosController = this;
-      List<Curso> allAsync = await cursosController._cursosService.GetAllAsync(ct);
-      return (IActionResult) cursosController.Ok((object) allAsync);
+      CursosController cursosController1 = this;
+      CursosController cursosController = cursosController1;
+      string input = cursosController1.User.FindFirst("otec_id")?.Value;
+      Guid id = Guid.Parse(input);
+      return input == null ? (IActionResult) cursosController1.Unauthorized((object) "No se encontró el claim otec_id en el token.") : (IActionResult) cursosController.Ok((object) await cursosController._cursosService.GetByOtecAsync(id, ct));
     }
 
     [HttpGet("{id}")]
@@ -38,10 +33,12 @@ namespace QRCerts.Api.Controllers
     {
       CursosController cursosController = this;
       Curso byIdAsync = await cursosController._cursosService.GetByIdAsync(id, ct);
-      return byIdAsync != null ? (IActionResult) cursosController.Ok((object) byIdAsync) : (IActionResult) cursosController.NotFound((object) new
+      IActionResult byId = byIdAsync != null ? (IActionResult) cursosController.Ok((object) byIdAsync) : (IActionResult) cursosController.NotFound((object) new
       {
         message = "Curso not found"
       });
+      cursosController = (CursosController) null;
+      return byId;
     }
 
     [HttpPost]
@@ -82,8 +79,7 @@ namespace QRCerts.Api.Controllers
       CursosController cursosController = this;
       try
       {
-        Curso curso = await cursosController._cursosService.UpdateAsync(id, request, ct);
-        return (IActionResult) cursosController.Ok((object) curso);
+        return (IActionResult) cursosController.Ok((object) await cursosController._cursosService.UpdateAsync(id, request, ct));
       }
       catch (ArgumentException ex)
       {

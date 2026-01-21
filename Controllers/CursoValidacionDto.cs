@@ -10,18 +10,19 @@ using System;
 #nullable enable
 namespace QRCerts.Api.Controllers
 {
-  public class CursoValidacionDto
-  {
-    public string Id { get; set; } = string.Empty;
+    public class CursoValidacionDto
+    {
+        public string Id { get; set; } = string.Empty;
 
-    public string NombreReferencia { get; set; } = string.Empty;
+        public string NombreReferencia { get; set; } = string.Empty;
 
-    public string BaseUrlPublica { get; set; } = string.Empty;
+        public string BaseUrlPublica { get; set; } = string.Empty;
 
-    public string? FondoPath { get; set; }
+        public string? FondoPath { get; set; }
 
-    public DateTime CreatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
 
-    public OtecSummaryDto? Otec { get; set; }
-  }
+        public OtecSummaryDto? Otec { get; set; }
+        public string nombre_visualizar_certificado { get; set; } = string.Empty;
+    }
 }

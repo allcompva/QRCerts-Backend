@@ -41,7 +41,7 @@ namespace QRCerts.Api.Controllers
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] OtecLoginRequest request)
     {
-      OtecAuthController otecAuthController1 = this;
+        OtecAuthController otecAuthController1 = this;
       if (string.IsNullOrEmpty(request.Username) || string.IsNullOrEmpty(request.Password))
         return (IActionResult) otecAuthController1.BadRequest((object) new
         {

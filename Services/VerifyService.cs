@@ -30,7 +30,7 @@ namespace QRCerts.Api.Services
         Certificado cert = CertificadoDAL.getByGuid(idAlumno, idCurso);
         if (cert == null)
           return new VerifyResult() { Estado = "NO VÁLIDO" };
-        string pdfUrl = cert.Curso.BaseUrlPublica.TrimEnd('/') + "/" + cert.PdfFilename;
+        string pdfUrl = "/" + cert.PdfFilename;
         string qrBase64 = this._qrService.GeneratePngBase64(pdfUrl);
         bool flag = await VerifyService.HeadAsync(pdfUrl);
         return new VerifyResult()

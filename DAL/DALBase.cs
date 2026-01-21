@@ -1,4 +1,4 @@
-﻿// Decompiled with JetBrains decompiler
+﻿    // Decompiled with JetBrains decompiler
 // Type: QRCerts.Api.DAL.DALBase
 // Assembly: QRCerts.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
 // MVID: 727CB6D4-E29D-47B1-9E4A-93BB4836AB5B
